@@ -58,6 +58,15 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
     aliases: ["دفعة 2025", "دفعة 25", "جروب 2025", "كميونتي 2025", "مجتمع دفعة 2025", "batch 2025"],
   },
   {
+    id: "batch-2026",
+    category: "batch-group",
+    title: "مجتمع جروبات مواد دفعة 2026",
+    description: "رابط مجتمع جروبات مواد دفعة 2026",
+    url: "https://chat.whatsapp.com/F7oFbzqoLqwLLSrJSpJo5F",
+    actionLabel: "انضم لجروب دفعة 2026",
+    aliases: ["دفعة 2026", "دفعة 26", "جروب 2026", "كميونتي 2026", "مجتمع دفعة 2026", "batch 2026"],
+  },
+  {
     id: "specialization-accounting",
     category: "specialization-group",
     title: "جروب تخصص Accounting",

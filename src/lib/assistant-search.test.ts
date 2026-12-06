@@ -35,6 +35,7 @@ describe("UniCourses Assistant local Arabic search", () => {
         "https://yousef-el3sailly.github.io/UniCourses/flowchart.html",
       ],
       ["فين جروب دفعة ٢٠٢٥", "batch-2025", "https://chat.whatsapp.com/F7oFbzqoLqwLLSrJSpJo5F"],
+      ["فين جروب دفعة ٢٠٢٦", "batch-2026", "https://chat.whatsapp.com/F7oFbzqoLqwLLSrJSpJo5F"],
     ];
 
     for (const [question, id, url] of cases) {
@@ -51,7 +52,7 @@ describe("UniCourses Assistant local Arabic search", () => {
   it("returns every batch community for a general batches question", () => {
     deepStrictEqual(
       searchAssistantKnowledge("جروبات الدفعات").map((item) => item.id),
-      ["batch-2024", "batch-2025"],
+      ["batch-2024", "batch-2025","batch-2026"],
     );
   });
 });
