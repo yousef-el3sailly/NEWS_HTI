@@ -2,19 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
-  BookOpen,
   CalendarRange,
   CheckSquare,
+  Code2,
   Download,
   ExternalLink,
-  Languages,
+  GraduationCap,
   LayoutDashboard,
   Newspaper,
   ScrollText,
   Users,
-  Workflow,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { NewsCard, type NewsItem } from "@/components/news/NewsCard";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,8 +21,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { EmptyState } from "@/components/common/EmptyState";
 import { FoundersGrid } from "@/components/founders/FoundersGrid";
 import { HeroShowcase } from "@/components/home/HeroShowcase";
-import { UNICOURSES_LINKS } from "@/lib/constants";
-import { Code2 } from "lucide-react";
+import yousefImage from "@/assets/founders/yousef.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,13 +42,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const UNI_ICONS: Record<string, LucideIcon> = {
-  BookOpen,
-  Languages,
-  Workflow,
-  ScrollText,
-};
 
 function Home() {
   const { data, isLoading } = useQuery({
@@ -225,46 +215,65 @@ function Home() {
 
       {/* UNICOURSES */}
       <section className="container-page py-16">
-        <SectionHeading
-          eyebrow="UNICOURSES"
-          title="UniCourses"
-          titleIcon={
-            <img src="/unicourses-logo.png" alt="شعار UniCourses" className="size-8 sm:size-9" />
-          }
-          description="مصادرك الدراسية في مكان واحد."
-          action={
-            <Link
-              to="/unicourses"
-              className="inline-flex items-center gap-1.5 rounded-full border border-input bg-card px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-secondary"
-            >
-              كل المصادر <ArrowLeft className="size-4" />
-            </Link>
-          }
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {UNICOURSES_LINKS.map((l, i) => {
-            const Icon = UNI_ICONS[l.icon] ?? BookOpen;
-            return (
+        <div className="unicourses-showcase relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12 lg:px-16 lg:py-20">
+          <span
+            aria-hidden
+            className="unicourses-orb-blue pointer-events-none absolute -top-24 start-1/4 size-72 rounded-full blur-3xl"
+          />
+          <span
+            aria-hidden
+            className="unicourses-orb-purple pointer-events-none absolute -bottom-24 end-1/4 size-80 rounded-full blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-2xl">
+            <div className="relative mx-auto w-fit">
+              <div className="unicourses-avatar-ring rounded-full p-[3px]">
+                <div className="unicourses-avatar-inner rounded-full p-[3px]">
+                  <img
+                    src={yousefImage}
+                    alt="يوسف العسيلي — مؤسس UniCourses"
+                    className="size-24 rounded-full object-cover object-top sm:size-28"
+                  />
+                </div>
+              </div>
+              <div className="unicourses-logo-frame absolute -bottom-1 -end-1 flex size-10 items-center justify-center rounded-full p-1.5">
+                <img
+                  src="/unicourses-logo.png"
+                  alt="شعار UniCourses"
+                  className="size-full object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="mt-5 flex justify-center">
+              <span className="unicourses-badge inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold">
+                <GraduationCap className="size-4" />
+                <span dir="ltr">UniCourses | HTI</span>
+              </span>
+            </div>
+
+            <h2 className="unicourses-heading mt-6 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+              رحلتك الأكاديمية <span className="unicourses-gradient-text">تبدأ من هنا.</span>
+            </h2>
+
+            <p className="unicourses-copy mx-auto mt-4 max-w-xl text-base leading-loose sm:text-lg">
+              بدأت UniCourses وتطورت بشكل مستقل على يد يوسف العسيلي، قبل الشراكة الحالية مع NEWS Community
+               منصتك الأكاديمية لاستكشاف الخطط الدراسية والمقررات والمخططات والمصادر
+              التعليمية لطلاب HTI — كل شيء في مكان واحد.
+            </p>
+
+            <div className="mt-8 flex justify-center">
               <a
-                key={l.url}
-                href={l.url}
-                className="surface-card group animate-fade-up flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-[var(--shadow-lifted)]"
-                style={{ animationDelay: `${i * 70}ms` }}
+                href="https://yousef-el3sailly.github.io/UniCourses/home.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="unicourses-cta inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 sm:text-base"
               >
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="size-5" />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-foreground">{l.title}</h3>
-                <p className="text-[11px] font-semibold text-primary-soft">{l.subtitle}</p>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {l.description}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                  فتح <ExternalLink className="size-4" />
-                </span>
+                جرب  UniCourses من هنا
+                <ExternalLink className="size-4" />
               </a>
-            );
-          })}
+            </div>
+          </div>
         </div>
       </section>
 

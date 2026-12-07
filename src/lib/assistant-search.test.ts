@@ -55,4 +55,19 @@ describe("UniCourses Assistant local Arabic search", () => {
       ["batch-2024", "batch-2025","batch-2026"],
     );
   });
+
+  it("maps CV and resume queries to the CV builder tool", () => {
+    for (const question of [
+      "أداة CV",
+      "عايز اعمل CV",
+      "ازاي اعمل سيرة ذاتية",
+      "موقع سي في",
+      "resume builder",
+      "الأدوات",
+    ]) {
+      const result = resultFor(question);
+      strictEqual(result?.id, "tool-cv-builder", question);
+      strictEqual(result?.url, "https://resumeforfree.com/ar", question);
+    }
+  });
 });

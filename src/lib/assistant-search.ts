@@ -73,6 +73,10 @@ function browseByIntent(query: string): AssistantKnowledgeItem[] | null {
     return categoryItems("news-group");
   }
 
+  if (has("ادوات", "الادوات", "ادوات مفيده", "ادوات الطلاب")) {
+    return categoryItems("tool");
+  }
+
   return null;
 }
 

@@ -1,5 +1,5 @@
 export type AssistantCategory =
-  "news-group" | "batch-group" | "specialization-group" | "study-resource" | "platform";
+  "news-group" | "batch-group" | "specialization-group" | "study-resource" | "platform" | "tool";
 
 export type AssistantKnowledgeItem = {
   id: string;
@@ -204,6 +204,33 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
     actionLabel: "افتح الجدول الدراسي",
     aliases: ["الجدول", "جدولي", "انشاء جدول", "إنشاء جدول", "جدول دراسي", "مواعيد المحاضرات"],
   },
+  {
+    id: "tool-cv-builder",
+    category: "tool",
+    title: "موقع إنشاء السيرة الذاتية (CV)",
+    description: "أداة مجانية لإنشاء وتصميم CV احترافي بسهولة",
+    url: "https://resumeforfree.com/ar",
+    actionLabel: "افتح أداة CV",
+    aliases: [
+      "cv",
+      "c v",
+      "سي في",
+      "سيفي",
+      "سيرة ذاتية",
+      "السيرة الذاتية",
+      "أداة cv",
+      "أداة السيرة الذاتية",
+      "عمل cv",
+      "إنشاء cv",
+      "بناء cv",
+      "كتابة cv",
+      "عمل سيرة ذاتية",
+      "إنشاء سيرة ذاتية",
+      "resume",
+      "resume builder",
+      "resumeforfree",
+    ],
+  },
 ];
 
 export const ASSISTANT_QUICK_QUESTIONS = [
@@ -213,10 +240,11 @@ export const ASSISTANT_QUICK_QUESTIONS = [
   { label: "المصادر الدراسية", query: "المصادر الدراسية" },
   { label: "الخطط والمخططات", query: "الخطط والمخططات" },
   { label: "التدريب الصيفي", query: "التدريب الصيفي" },
+  { label: "أداة عمل CV", query: "أداة CV" },
 ];
 
 export const ASSISTANT_WELCOME =
   "أهلاً بيك في UniCourses Assistant 👋\nأنا مساعدك في مجتمع HTI، أقدر أساعدك توصل للجروبات والمصادر الدراسية وكل المعلومات اللي محتاجها.";
 
 export const ASSISTANT_UNKNOWN =
-  "مش لاقي المعلومة دي حاليًا، ممكن تحددلي سؤالك بشكل أكتر؟ أقدر أساعدك في جروبات الدفعات والتخصصات وNEWS، أو مصادر وخطط UniCourses.";
+  "مش لاقي المعلومة دي حاليًا، ممكن تحددلي سؤالك بشكل أكتر؟ أقدر أساعدك في جروبات الدفعات والتخصصات وNEWS، أو مصادر وخطط UniCourses، أو أداة عمل CV.";

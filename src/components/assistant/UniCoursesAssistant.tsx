@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import {
   Bot,
   BookOpen,
+  Briefcase,
   ExternalLink,
+  FileUser,
   GraduationCap,
   MessageCircle,
   Plus,
@@ -82,6 +84,8 @@ function categoryIcon(label: string) {
   if (label.includes("دفعات")) return Users;
   if (label.includes("تخصصات") || label.includes("NEWS")) return GraduationCap;
   if (label.includes("مصادر") || label.includes("خطط")) return BookOpen;
+  if (label.includes("التدريب الصيفي")) return Briefcase;
+  if (label.includes("CV")) return FileUser;
   return Sparkles;
 }
 
