@@ -62,7 +62,7 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
     category: "batch-group",
     title: "مجتمع جروبات مواد دفعة 2026",
     description: "رابط مجتمع جروبات مواد دفعة 2026",
-    url: "https://chat.whatsapp.com/F7oFbzqoLqwLLSrJSpJo5F",
+    url: "https://chat.whatsapp.com/EaVp7g52byeAOWUQd2xAK7?s=sw&p=a&iam=2",
     actionLabel: "انضم لجروب دفعة 2026",
     aliases: ["دفعة 2026", "دفعة 26", "جروب 2026", "كميونتي 2026", "مجتمع دفعة 2026", "batch 2026"],
   },
