@@ -12,9 +12,8 @@ import {
   Newspaper,
   NotebookPen,
   Plus,
-  BookOpen,
   Calculator,
-  Users
+  FileUser,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -453,8 +452,8 @@ function DashboardPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Users className="size-5 text-primary" />
-              <span className="text-xs font-bold">CV</span>
+              <FileUser className="size-5 text-primary" />
+              <span className="text-xs font-bold">CV Builder</span>
             </a>
           </Button>
 
