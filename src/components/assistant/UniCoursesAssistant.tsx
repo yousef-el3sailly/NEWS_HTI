@@ -3,11 +3,17 @@ import {
   Bot,
   BookOpen,
   Briefcase,
+  Compass,
   ExternalLink,
+  FileText,
   FileUser,
   GraduationCap,
+  HelpCircle,
   MessageCircle,
+  NotebookPen,
   Plus,
+  ScrollText,
+  Search,
   Send,
   Sparkles,
   Users,
@@ -17,47 +23,24 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   ASSISTANT_QUICK_QUESTIONS,
-  ASSISTANT_UNKNOWN,
   ASSISTANT_WELCOME,
   type AssistantKnowledgeItem,
+  type ConversationContext,
+  type QuickSuggestion,
 } from "@/lib/assistant-knowledge";
-import { searchAssistantKnowledge } from "@/lib/assistant-search";
+import { searchAssistantWithContext } from "@/lib/assistant-search";
 
 type AssistantMessage = {
   id: number;
   role: "assistant" | "user";
   text: string;
   results?: AssistantKnowledgeItem[];
+  suggestions?: QuickSuggestion[];
 };
 
 const INITIAL_MESSAGES: AssistantMessage[] = [
   { id: 0, role: "assistant", text: ASSISTANT_WELCOME },
 ];
-
-function responseFor(query: string): { text: string; results: AssistantKnowledgeItem[] } {
-  const results = searchAssistantKnowledge(query);
-  if (results.length === 0) return { text: ASSISTANT_UNKNOWN, results };
-  if (results.length > 1) {
-    return {
-      text: "أكيد! 👋 دي المعلومات المتاحة:",
-      results,
-    };
-  }
-
-  const item = results[0];
-  if (!item) return { text: ASSISTANT_UNKNOWN, results: [] };
-
-  if (item.category === "batch-group") {
-    return { text: `أكيد! 👋 ده ${item.title}.`, results };
-  }
-  if (item.category === "specialization-group") {
-    return { text: `أكيد! 👋 ده مجتمع ${item.title.replace("جروب تخصص ", "تخصص ")}.`, results };
-  }
-  if (item.category === "news-group") {
-    return { text: `اتفضل 👋 ${item.title}:`, results };
-  }
-  return { text: `اتفضل 👋 ده ${item.title}. ${item.description}`, results };
-}
 
 function ResultCard({ item }: { item: AssistantKnowledgeItem }) {
   if (!item.url) return null;
@@ -65,8 +48,18 @@ function ResultCard({ item }: { item: AssistantKnowledgeItem }) {
 
   return (
     <article className="mt-2 rounded-lg border border-border bg-card px-3.5 py-3 text-start">
+      {item.badge && (
+        <span className="mb-1.5 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
+          {item.badge}
+        </span>
+      )}
       <h3 className="text-sm font-bold leading-relaxed text-foreground">{item.title}</h3>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+      {item.note && (
+        <p className="mt-2 rounded-md border border-border/70 bg-muted/50 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+          {item.note}
+        </p>
+      )}
       <a
         href={item.url}
         target={external ? "_blank" : undefined}
@@ -81,10 +74,16 @@ function ResultCard({ item }: { item: AssistantKnowledgeItem }) {
 }
 
 function categoryIcon(label: string) {
+  if (label.includes("البحث عن مادة")) return Search;
+  if (label.includes("امتحان")) return FileText;
+  if (label.includes("ملخص")) return NotebookPen;
+  if (label.includes("محاضر")) return BookOpen;
+  if (label.includes("التدريب")) return Briefcase;
+  if (label.includes("اللوائح")) return ScrollText;
+  if (label.includes("شجرة")) return Compass;
+  if (label.includes("خدمات")) return HelpCircle;
   if (label.includes("دفعات")) return Users;
   if (label.includes("تخصصات") || label.includes("NEWS")) return GraduationCap;
-  if (label.includes("مصادر") || label.includes("خطط")) return BookOpen;
-  if (label.includes("التدريب الصيفي")) return Briefcase;
   if (label.includes("CV")) return FileUser;
   return Sparkles;
 }
@@ -92,8 +91,9 @@ function categoryIcon(label: string) {
 export function UniCoursesAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState(INITIAL_MESSAGES);
-  const [showQuickQuestions, setShowQuickQuestions] = useState(true);
+  const [messages, setMessages] = useState<AssistantMessage[]>(INITIAL_MESSAGES);
+  const [context, setContext] = useState<ConversationContext>({});
+  const [showInitialQuickQuestions, setShowInitialQuickQuestions] = useState(true);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const messageSequence = useRef(1);
@@ -106,13 +106,14 @@ export function UniCoursesAssistant() {
     if (transcriptRef.current) {
       transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
     }
-  }, [messages, showQuickQuestions]);
+  }, [messages, showInitialQuickQuestions]);
 
   function startNewConversation() {
     messageSequence.current = 1;
     setMessages(INITIAL_MESSAGES);
+    setContext({});
     setInput("");
-    setShowQuickQuestions(true);
+    setShowInitialQuickQuestions(true);
     inputRef.current?.focus();
   }
 
@@ -120,15 +121,23 @@ export function UniCoursesAssistant() {
     const trimmedQuestion = question.trim();
     if (!trimmedQuestion) return;
 
-    const answer = responseFor(trimmedQuestion);
+    const response = searchAssistantWithContext(trimmedQuestion, context);
     const nextId = messageSequence.current;
     messageSequence.current += 2;
+
+    setContext(response.context);
     setMessages((current) => [
       ...current,
       { id: nextId, role: "user", text: trimmedQuestion },
-      { id: nextId + 1, role: "assistant", text: answer.text, results: answer.results },
+      {
+        id: nextId + 1,
+        role: "assistant",
+        text: response.text,
+        results: response.results,
+        suggestions: response.suggestions,
+      },
     ]);
-    setShowQuickQuestions(answer.results.length === 0);
+    setShowInitialQuickQuestions(false);
     setInput("");
     inputRef.current?.focus();
   }
@@ -144,6 +153,12 @@ export function UniCoursesAssistant() {
       sendQuestion(input);
     }
   }
+
+  const lastMessage = messages[messages.length - 1];
+  const dynamicSuggestions =
+    !showInitialQuickQuestions && lastMessage?.role === "assistant"
+      ? (lastMessage.suggestions ?? [])
+      : [];
 
   return (
     <div
@@ -162,7 +177,11 @@ export function UniCoursesAssistant() {
               </span>
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-extrabold">UniCourses Assistant</h2>
-                <p className="mt-0.5 text-[11px] text-sidebar-foreground/75">مساعدك في مجتمع HTI</p>
+                <p className="mt-0.5 truncate text-[11px] text-sidebar-foreground/75">
+                  {context.lastSubjectName
+                    ? `المادة الحالية: ${context.lastSubjectName}`
+                    : "مساعدك الأكاديمي في مجتمع HTI"}
+                </p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -214,7 +233,7 @@ export function UniCoursesAssistant() {
               </div>
             ))}
 
-            {showQuickQuestions && (
+            {showInitialQuickQuestions && (
               <div className="pt-1">
                 <p className="mb-2 text-xs font-bold text-muted-foreground">ممكن تسأل عن:</p>
                 <div className="flex flex-wrap gap-2">
@@ -237,6 +256,26 @@ export function UniCoursesAssistant() {
                 </div>
               </div>
             )}
+
+            {dynamicSuggestions.length > 0 && (
+              <div className="pt-1">
+                <p className="mb-2 text-xs font-bold text-muted-foreground">اقتراحات سريعة:</p>
+                <div className="flex flex-wrap gap-2">
+                  {dynamicSuggestions.map(({ label, query }) => (
+                    <Button
+                      key={`${label}-${query}`}
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => sendQuestion(query)}
+                      className="h-auto min-h-8 whitespace-normal px-2.5 py-1.5 text-xs"
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <form onSubmit={handleSubmit} className="shrink-0 border-t border-border bg-card p-3">
@@ -246,7 +285,7 @@ export function UniCoursesAssistant() {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="اكتب سؤالك هنا..."
+                placeholder="اسأل عن مادة، امتحان، ملخص، تدريب، أو خدمة..."
                 aria-label="اكتب سؤالك لمساعد UniCourses"
                 rows={1}
                 className="max-h-28 min-h-10 resize-none rounded-lg bg-background py-2.5 text-sm"

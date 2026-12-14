@@ -1,17 +1,25 @@
-export type AssistantCategory =
-  "news-group" | "batch-group" | "specialization-group" | "study-resource" | "platform" | "tool";
+import { ALL_STUDENT_SERVICE_ITEMS } from "./assistant/studentServices.ts";
+import { TRAINING_PAGE_ITEM, TRAINING_RESOURCES } from "./assistant/trainingResources.ts";
+import type {
+  AcademicSubject,
+  AssistantCategory,
+  AssistantKnowledgeItem,
+  QuickSuggestion,
+  ResourceType,
+} from "./assistant/types.ts";
 
-export type AssistantKnowledgeItem = {
-  id: string;
-  category: AssistantCategory;
-  title: string;
-  description: string;
-  url?: string;
-  actionLabel?: string;
-  aliases: string[];
-};
+export type {
+  AcademicSubject,
+  AssistantCategory,
+  AssistantKnowledgeItem,
+  AssistantSearchResponse,
+  ConversationContext,
+  IntentType,
+  QuickSuggestion,
+  ResourceType,
+} from "./assistant/types.ts";
 
-export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
+export const COMMUNITY_KNOWLEDGE: AssistantKnowledgeItem[] = [
   {
     id: "news-main-group",
     category: "news-group",
@@ -148,7 +156,7 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
     description: "اللائحة الدراسية وقواعد النجاح والتحويل والساعات.",
     url: "https://yousef-el3sailly.github.io/UniCourses/study_plan.html",
     actionLabel: "فتح المصدر",
-    aliases: ["اللائحة", "اللائحة الدراسية", "الخطة الدراسية", "study plan", "لوائح الدراسة"],
+    aliases: ["اللائحة الدراسية", "الخطة الدراسية", "study plan", "لوائح الدراسة"],
   },
   {
     id: "unicourses-flowchart",
@@ -156,18 +164,21 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
     title: "المخطط الدراسي — Flowchart",
     description: "شجرة المواد والمتطلبات السابقة لكل مادة.",
     url: "https://yousef-el3sailly.github.io/UniCourses/flowchart.html",
-    actionLabel: "فتح المصدر",
-    aliases: ["المخطط الدراسي", "المخطط", "flowchart", "فلوتشارت", "شجرة المواد", "متطلبات المواد"],
+    actionLabel: "فتح شجرة المواد",
+    aliases: [
+      "المخطط الدراسي",
+      "المخطط",
+      "flowchart",
+      "فلوتشارت",
+      "شجرة المواد",
+      "شجرة مواد",
+      "متطلبات المواد",
+      "المتطلبات السابقة",
+      "المواد السابقة",
+      "المواد التي تفتح مادة",
+    ],
   },
-  {
-    id: "unicourses-summer-training",
-    category: "study-resource",
-    title: "التدريب الصيفي",
-    description: "معلومات وفرص وإرشادات التدريب الصيفي.",
-    url: "https://yousef-el3sailly.github.io/UniCourses/summer-tranning.html",
-    actionLabel: "فتح المصدر",
-    aliases: ["التدريب الصيفي", "تدريب صيفي", "summer training", "فرص التدريب", "التدريب"],
-  },
+  TRAINING_PAGE_ITEM,
   {
     id: "unicourses-computer-science",
     category: "study-resource",
@@ -233,18 +244,53 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
   },
 ];
 
-export const ASSISTANT_QUICK_QUESTIONS = [
+export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
+  ...COMMUNITY_KNOWLEDGE,
+  ...ALL_STUDENT_SERVICE_ITEMS,
+  ...TRAINING_RESOURCES,
+];
+
+export const ASSISTANT_QUICK_QUESTIONS: QuickSuggestion[] = [
+  { label: "البحث عن مادة", query: "عايز مصادر مبادئ محاسبة مالية" },
+  { label: "الامتحانات السابقة", query: "عايز امتحان" },
+  { label: "الملخصات", query: "عايز ملخص" },
+  { label: "المحاضرات", query: "عايز محاضرات قواعد البيانات" },
+  { label: "التدريب الصيفي", query: "التدريب الصيفي" },
+  { label: "اللوائح الدراسية", query: "لائحة إدارة الأعمال" },
+  { label: "شجرة المواد", query: "شجرة المواد" },
+  { label: "خدمات الطلاب", query: "خدمات الطلاب" },
   { label: "جروبات الدفعات", query: "جروبات الدفعات" },
   { label: "جروبات التخصصات", query: "جروبات التخصصات" },
   { label: "جروبات NEWS", query: "جروبات NEWS" },
-  { label: "المصادر الدراسية", query: "المصادر الدراسية" },
-  { label: "الخطط والمخططات", query: "الخطط والمخططات" },
-  { label: "التدريب الصيفي", query: "التدريب الصيفي" },
   { label: "أداة عمل CV", query: "أداة CV" },
 ];
 
 export const ASSISTANT_WELCOME =
-  "أهلاً بيك في UniCourses Assistant 👋\nأنا مساعدك في مجتمع HTI، أقدر أساعدك توصل للجروبات والمصادر الدراسية وكل المعلومات اللي محتاجها.";
+  "أهلاً بيك في UniCourses Assistant 👋\nأنا مساعدك الأكاديمي في مجتمع HTI، اسألني عن أي مادة دراسية (ملخصات، امتحانات ميدتيرم أو فاينل، محاضرات)، أو التدريب الصيفي، اللوائح، شجرة المواد، خدمات الطلاب، وجروبات الدفعات والتخصصات.";
 
 export const ASSISTANT_UNKNOWN =
-  "مش لاقي المعلومة دي حاليًا، ممكن تحددلي سؤالك بشكل أكتر؟ أقدر أساعدك في جروبات الدفعات والتخصصات وNEWS، أو مصادر وخطط UniCourses، أو أداة عمل CV.";
+  "مش لاقي مصدر موثوق للمعلومة دي حاليًا، ممكن تتأكد من اسم المادة أو توضّح سؤالك أكتر؟ أقدر أساعدك في المواد الدراسية، التدريب الصيفي، اللوائح، شجرة المواد، خدمات التسجيل والحساب الأكاديمي، وجروبات NEWS والدفعات.";
+
+export function subjectToKnowledgeItem(
+  subject: AcademicSubject,
+  requestedType?: ResourceType,
+): AssistantKnowledgeItem {
+  const actionLabel =
+    requestedType === "all" ? `فتح مصادر ${subject.name}` : `فتح ملفات ${subject.name}`;
+
+  const item: AssistantKnowledgeItem = {
+    id: subject.id,
+    category: "academic-subject",
+    title: `مادة: ${subject.name}`,
+    description:
+      "فولدر Google Drive الخاص بالمادة — افتحه لمراجعة الملفات المتاحة بداخله من محاضرات وملخصات وامتحانات إن وُجدت.",
+    url: subject.driveUrl,
+    actionLabel,
+    badge: subject.category === "core" ? "مواد أساسية" : "مواد متخصصة",
+    aliases: subject.aliases,
+  };
+  if (subject.linkNote) {
+    item.note = subject.linkNote;
+  }
+  return item;
+}
