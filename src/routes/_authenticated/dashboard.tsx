@@ -14,6 +14,7 @@ import {
   Plus,
   BookOpen,
   Calculator,
+  Users
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -445,6 +446,18 @@ function DashboardPage() {
               <span className="text-xs font-bold">GPA Calculator</span>
             </a>
           </Button>
+
+          <Button asChild variant="outline" className="h-auto flex-col gap-2 py-4">
+            <a
+              href="https://resumeforfree.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Users className="size-5 text-primary" />
+              <span className="text-xs font-bold">CV</span>
+            </a>
+          </Button>
+
           <Button asChild variant="outline" className="h-auto flex-col gap-2 py-4">
             <Link to="/unicourses">
               <img src="/unicourses-logo.png" alt="" className="size-5 object-contain" />
