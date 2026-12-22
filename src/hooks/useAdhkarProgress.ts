@@ -26,14 +26,31 @@ function triggerSubtleHaptic() {
   }
 }
 
+const SSR_SAFE_STATE: AdhkarStorageState = {
+  version: 1,
+  date: "",
+  selectedPeriod: "morning",
+  preferences: {
+    fontSize: "md",
+    readingMode: "focus",
+  },
+  sessions: {
+    morning: createEmptyPeriodProgress(),
+    evening: createEmptyPeriodProgress(),
+  },
+};
+
 export function useAdhkarProgress() {
   const { user } = useAuth();
   const userId = user?.id ?? null;
 
-  const [state, setState] = useState<AdhkarStorageState>(() => loadAdhkarState(userId));
+  const [mounted, setMounted] = useState(false);
+  const [state, setState] = useState<AdhkarStorageState>(SSR_SAFE_STATE);
 
-  // Switch active storage namespace cleanly when auth user changes without merging guest & user data.
+  // Hydrate from Local Storage after mount to avoid SSR/timezone hydration mismatches,
+  // and switch active namespace cleanly when auth user changes without merging guest & user data.
   useEffect(() => {
+    setMounted(true);
     setState(loadAdhkarState(userId));
   }, [userId]);
 
@@ -77,7 +94,7 @@ export function useAdhkarProgress() {
   const activeSession = state.sessions[period];
   const summary = getPeriodSummary(activeSession);
 
-  const autoPeriod = getAdhkarPeriodForDate();
+  const autoPeriod = mounted ? getAdhkarPeriodForDate() : "morning";
   const autoSession = state.sessions[autoPeriod];
   const autoSummary = getPeriodSummary(autoSession);
 
@@ -226,6 +243,7 @@ export function useAdhkarProgress() {
   );
 
   return {
+    mounted,
     userId,
     state,
     period,

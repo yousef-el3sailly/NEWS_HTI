@@ -27,12 +27,12 @@ export function NotificationBell() {
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const { data, isLoading } = useQuery(notificationsQuery(user?.id));
-  const { autoSession } = useAdhkarProgress();
+  const { mounted, autoSession } = useAdhkarProgress();
 
   const items: AppNotification[] = user ? (data ?? []) : [];
   const unread = user ? items.filter((n) => !n.is_read).length : 0;
   const adhkarAttentionState = getAdhkarAttentionState(autoSession);
-  const showAdhkarAttention = adhkarAttentionState === "not_started";
+  const showAdhkarAttention = mounted && adhkarAttentionState === "not_started";
 
   const markRead = async (id?: string) => {
     if (!user) return;
