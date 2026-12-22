@@ -57,7 +57,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          {user && <NotificationBell />}
+          <NotificationBell />
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="rounded-full outline-none ring-ring focus-visible:ring-2">

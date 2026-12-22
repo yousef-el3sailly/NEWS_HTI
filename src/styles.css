@@ -265,3 +265,83 @@
   caret-color: #2b1b16;
   box-shadow: none;
 }
+
+/*
+ * Smart Adhkar attention animations — lightweight opacity/transform only,
+ * restrained timing, and disabled under prefers-reduced-motion.
+ */
+@keyframes adhkar-bell-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes adhkar-icon-glow {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.8;
+  }
+}
+
+@keyframes adhkar-card-shimmer {
+  0%,
+  72%,
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.35;
+  }
+  94% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+}
+
+@keyframes adhkar-check-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.adhkar-bell-pulse {
+  animation: adhkar-bell-breathe 2.6s ease-in-out infinite;
+}
+
+.adhkar-icon-glow {
+  animation: adhkar-icon-glow 3.5s ease-in-out infinite;
+}
+
+.adhkar-shimmer {
+  animation: adhkar-card-shimmer 6.5s ease-in-out infinite;
+}
+
+.adhkar-check-enter {
+  animation: adhkar-check-enter 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adhkar-bell-pulse,
+  .adhkar-icon-glow,
+  .adhkar-shimmer,
+  .adhkar-check-enter {
+    animation: none !important;
+  }
+}

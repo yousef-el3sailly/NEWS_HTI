@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdhkarRouteImport } from './routes/adhkar'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as UnicoursesRouteImport } from './routes/unicourses'
@@ -35,6 +36,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdhkarRoute = AdhkarRouteImport.update({
+  id: '/adhkar',
+  path: '/adhkar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -91,6 +97,7 @@ const NewsIdRoute = NewsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/adhkar': typeof AdhkarRoute
   '/auth': typeof AuthRoute
   '/schedule': typeof ScheduleRoute
   '/unicourses': typeof UnicoursesRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/adhkar': typeof AdhkarRoute
   '/auth': typeof AuthRoute
   '/schedule': typeof ScheduleRoute
   '/unicourses': typeof UnicoursesRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/adhkar': typeof AdhkarRoute
   '/auth': typeof AuthRoute
   '/schedule': typeof ScheduleRoute
   '/unicourses': typeof UnicoursesRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/adhkar'
     | '/auth'
     | '/schedule'
     | '/unicourses'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/adhkar'
     | '/auth'
     | '/schedule'
     | '/unicourses'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/adhkar'
     | '/auth'
     | '/schedule'
     | '/unicourses'
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AdhkarRoute: typeof AdhkarRoute
   AuthRoute: typeof AuthRoute
   ScheduleRoute: typeof ScheduleRoute
   UnicoursesRoute: typeof UnicoursesRoute
@@ -210,6 +223,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adhkar': {
+      id: '/adhkar'
+      path: '/adhkar'
+      fullPath: '/adhkar'
+      preLoaderRoute: typeof AdhkarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AdhkarRoute: AdhkarRoute,
   AuthRoute: AuthRoute,
   ScheduleRoute: ScheduleRoute,
   UnicoursesRoute: UnicoursesRoute,

@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Bell, BellOff, CheckCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useAdhkarProgress } from "@/hooks/useAdhkarProgress";
+import { getAdhkarAttentionState } from "@/lib/adhkar-storage";
 import { notificationsQuery, type AppNotification } from "@/lib/student";
+import { AdhkarNotification } from "@/components/adhkar/AdhkarNotification";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -20,12 +24,18 @@ function timeAgo(value: string) {
 
 export function NotificationBell() {
   const { user } = useAuth();
+  const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const { data, isLoading } = useQuery(notificationsQuery(user?.id));
-  const items: AppNotification[] = data ?? [];
-  const unread = items.filter((n) => !n.is_read).length;
+  const { autoSession } = useAdhkarProgress();
+
+  const items: AppNotification[] = user ? (data ?? []) : [];
+  const unread = user ? items.filter((n) => !n.is_read).length : 0;
+  const adhkarAttentionState = getAdhkarAttentionState(autoSession);
+  const showAdhkarAttention = adhkarAttentionState === "not_started";
 
   const markRead = async (id?: string) => {
+    if (!user) return;
     let q = supabase.from("notifications").update({ is_read: true }).eq("is_read", false);
     if (id) q = q.eq("id", id);
     queryClient.setQueriesData<AppNotification[]>({ queryKey: ["notifications"] }, (old) =>
@@ -36,7 +46,7 @@ export function NotificationBell() {
   };
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -49,22 +59,53 @@ export function NotificationBell() {
               {unread > 9 ? "9+" : unread}
             </span>
           )}
+          {showAdhkarAttention && (
+            <span
+              aria-hidden
+              data-adhkar-indicator="active"
+              className="pointer-events-none absolute -bottom-0.5 -right-0.5 flex size-2.5 items-center justify-center"
+            >
+              <span className="adhkar-bell-pulse absolute inset-0 rounded-full bg-success" />
+              <span className="relative size-2 rounded-full bg-success ring-2 ring-background" />
+            </span>
+          )}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-80 p-0">
+      <PopoverContent align="end" className="w-80 max-w-[calc(100vw-1rem)] p-0">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <p className="text-sm font-bold">الإشعارات</p>
-          {unread > 0 && (
-            <Button variant="ghost" size="sm" className="gap-1 text-xs" onClick={() => void markRead()}>
+          {user && unread > 0 && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-1 text-xs"
+              onClick={() => void markRead()}
+            >
               <CheckCheck className="size-3.5" /> تعليم الكل كمقروء
             </Button>
           )}
         </div>
-        <div className="max-h-80 overflow-y-auto overscroll-contain">
-          {isLoading ? (
+
+        <div className="max-h-96 overflow-y-auto overscroll-contain">
+          <AdhkarNotification onNavigate={() => setOpen(false)} />
+
+          {!user ? (
+            <div className="px-4 py-4 text-center">
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                سجّل الدخول لمتابعة إشعارات الأخبار ومهامك الدراسية.
+              </p>
+              <Link
+                to="/auth"
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-block text-xs font-bold text-primary hover:underline"
+              >
+                تسجيل الدخول
+              </Link>
+            </div>
+          ) : isLoading ? (
             <p className="px-4 py-8 text-center text-sm text-muted-foreground">جارِ التحميل...</p>
           ) : items.length === 0 ? (
-            <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
+            <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
               <BellOff className="size-6 text-muted-foreground" />
               <p className="text-sm text-muted-foreground">لا توجد إشعارات جديدة.</p>
             </div>
@@ -73,11 +114,17 @@ export function NotificationBell() {
               {items.map((n) => {
                 const body = (
                   <div className="flex items-start gap-2">
-                    {!n.is_read && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" />}
+                    {!n.is_read && (
+                      <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" />
+                    )}
                     <div className={cn("min-w-0 flex-1", n.is_read && "opacity-70")}>
                       <p className="truncate text-sm font-bold text-foreground">{n.title}</p>
-                      <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{n.message}</p>
-                      <p className="mt-1 text-[11px] text-muted-foreground">{timeAgo(n.created_at)}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                        {n.message}
+                      </p>
+                      <p className="mt-1 text-[11px] text-muted-foreground">
+                        {timeAgo(n.created_at)}
+                      </p>
                     </div>
                   </div>
                 );
@@ -87,7 +134,10 @@ export function NotificationBell() {
                       <Link
                         to="/news/$id"
                         params={{ id: n.related_id }}
-                        onClick={() => void markRead(n.id)}
+                        onClick={() => {
+                          void markRead(n.id);
+                          setOpen(false);
+                        }}
                         className="block"
                       >
                         {body}
