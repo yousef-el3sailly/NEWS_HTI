@@ -24,12 +24,12 @@ import {
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
-      { title: "ملفي الشخصي — NEWS x UniCourses HTI" },
+      { title: "ملفي الشخصي — NEWS x UniCourses" },
       {
         name: "description",
-        content: "حدّث بياناتك الدراسية وصورتك الشخصية في مجتمع NEWS x UniCourses HTI.",
+        content: "حدّث بياناتك الدراسية وصورتك الشخصية في مجتمع NEWS x UniCourses.",
       },
-      { property: "og:title", content: "ملفي الشخصي — NEWS x UniCourses HTI" },
+      { property: "og:title", content: "ملفي الشخصي — NEWS x UniCourses" },
       { property: "og:description", content: "حدّث بياناتك الدراسية وصورتك الشخصية." },
     ],
   }),
@@ -130,7 +130,7 @@ function ProfilePage() {
     <div className="container-page max-w-2xl py-12">
       <h1 className="text-3xl font-extrabold text-foreground">ملفي الشخصي</h1>
       <p className="mt-2 text-muted-foreground">
-        بياناتك بتظهر في مجتمع NEWS x UniCourses HTI وبتساعدنا نخصّص المحتوى.
+        بياناتك بتظهر في مجتمع NEWS x UniCourses وبتساعدنا نخصّص المحتوى.
       </p>
 
       <div className="surface-card mt-8 p-6">

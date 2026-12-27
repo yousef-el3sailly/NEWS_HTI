@@ -7,7 +7,7 @@ const QUICK = [
   { to: "/news", label: "الأخبار" },
   { to: "/schedule", label: "الجدول الدراسي" },
   { to: "/unicourses", label: "UniCourses" },
-  { to: "/about", label: "عن NEWS x UniCourses HTI" },
+  { to: "/about", label: "عن NEWS x UniCourses" },
 ] as const;
 
 export function Footer() {
@@ -62,7 +62,7 @@ export function Footer() {
           <Code2 className="size-4 shrink-0 text-primary" />
           <span>تم تطوير المنصة بواسطة Yousef Amin El-Assaily</span>
         </p>
-        <p className="mt-1">© NEWS x UniCourses HTI</p>
+        <p className="mt-1">© NEWS x UniCourses</p>
       </div>
     </footer>
   );

@@ -70,7 +70,7 @@ export const ExportSheet = forwardRef<
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <img
             src={logo}
-            alt="NEWS x UniCourses HTI"
+            alt="NEWS x UniCourses"
             width={54}
             height={54}
             style={{ objectFit: "contain" }}
@@ -234,7 +234,7 @@ export const ExportSheet = forwardRef<
             تم تطوير المنصة بواسطة Yousef Amin El-Assaily
           </span>
         </p>
-        تم إنشاء هذا الجدول عبر منصة NEWS x UniCourses HTI — مجتمع طلاب HTI
+        تم إنشاء هذا الجدول عبر منصة NEWS x UniCourses — مجتمع طلاب HTI
       </div>
     </div>
   );

@@ -17,12 +17,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/news/")({
   head: () => ({
     meta: [
-      { title: "الأخبار والأحداث — NEWS x UniCourses HTI" },
+      { title: "الأخبار والأحداث — NEWS x UniCourses" },
       {
         name: "description",
         content: "أحدث أخبار وفعاليات وإعلانات طلاب HTI، مع بحث وتصنيفات لكل ما يهمك.",
       },
-      { property: "og:title", content: "الأخبار والأحداث — NEWS x UniCourses HTI" },
+      { property: "og:title", content: "الأخبار والأحداث — NEWS x UniCourses" },
       { property: "og:description", content: "أحدث أخبار وفعاليات وإعلانات طلاب HTI." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

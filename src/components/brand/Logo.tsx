@@ -16,7 +16,7 @@ export function Logo({
     <span className={cn("inline-flex min-w-0 items-center gap-1.5 sm:gap-2", className)}>
       <img
         src={logo}
-        alt="شعار NEWS x UniCourses HTI"
+        alt="شعار NEWS x UniCourses"
         width={size}
         height={size}
         className="shrink-0 object-contain"

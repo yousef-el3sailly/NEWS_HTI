@@ -14,17 +14,17 @@ import { FoundersGrid } from "@/components/founders/FoundersGrid";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "NEWS x UniCourses HTI — مجتمع طلاب HTI" },
+      { title: "NEWS x UniCourses — مجتمع طلاب HTI" },
       {
         name: "description",
         content:
-          "تعرف على قصة NEWS x UniCourses HTI، رسالتها، وفريق المؤسسين من طلاب المعهد التكنولوجي العالي بمدينة العاشر من رمضان.",
+          "تعرف على قصة NEWS x UniCourses، رسالتها، وفريق المؤسسين من طلاب المعهد التكنولوجي العالي بمدينة العاشر من رمضان.",
       },
       {
         property: "og:title",
-        content: "NEWS x UniCourses HTI — مجتمع طلاب HTI",
+        content: "NEWS x UniCourses — مجتمع طلاب HTI",
       },
-      { property: "og:description", content: "قصة NEWS x UniCourses HTI ورسالتها وفريق المؤسسين." },
+      { property: "og:description", content: "قصة NEWS x UniCourses ورسالتها وفريق المؤسسين." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -74,7 +74,7 @@ function AboutPage() {
             className="mt-4 animate-fade-up text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl"
             style={{ animationDelay: "120ms" }}
           >
-            NEWS <span className="text-primary">x</span> UniCourses HTI
+            NEWS <span className="text-primary">x</span> UniCourses
           </h1>
           <p
             className="mt-4 animate-fade-up text-lg font-bold text-primary sm:text-xl"
@@ -86,7 +86,7 @@ function AboutPage() {
             className="mt-5 max-w-2xl animate-fade-up text-base leading-loose text-muted-foreground sm:text-lg"
             style={{ animationDelay: "240ms" }}
           >
-            لم يبدأ NEWS x UniCourses HTI كفكرة واحدة من البداية، بل هو نتاج تعاون بين مشروعين
+            لم يبدأ NEWS x UniCourses كفكرة واحدة من البداية، بل هو نتاج تعاون بين مشروعين
             طلابيين لكل منهما هويته وبدايته الخاصة.
           </p>
         </div>
@@ -111,10 +111,10 @@ function AboutPage() {
                 </span>
                 <ChapterBadge n="01" />
               </div>
-              <h2 className="mt-5 text-2xl font-extrabold text-foreground">UniCourses HTI</h2>
+              <h2 className="mt-5 text-2xl font-extrabold text-foreground">UniCourses</h2>
               <p className="mt-1.5 text-sm font-bold text-primary">المنصة الأكاديمية الرقمية</p>
               <p className="mt-4 leading-loose text-muted-foreground">
-                بدأت UniCourses HTI كمنصة أكاديمية مستقلة تهدف إلى تنظيم وتجميع
+                بدأت UniCourses كمنصة أكاديمية مستقلة تهدف إلى تنظيم وتجميع
                 المحتوى الأكاديمي الذي يحتاجه طلاب HTI، مثل الخطط الدراسية، الـ Flowcharts،
                 المواد والمصادر التعليمية والتدريب الصيفي.
               </p>
@@ -167,7 +167,7 @@ function AboutPage() {
             <div className="flex items-center gap-4">
               <ChapterBadge n="03" />
               <h2 className="text-2xl font-extrabold text-foreground sm:text-3xl">
-                NEWS <span className="text-primary">x</span> UniCourses HTI
+                NEWS <span className="text-primary">x</span> UniCourses
               </h2>
             </div>
             <div className="min-w-0">
@@ -178,7 +178,7 @@ function AboutPage() {
               </p>
               <p className="mt-3 leading-loose text-muted-foreground">
                 NEWS تمثل الجانب المجتمعي والأخبار والتواصل بين الطلاب، بينما تمثل UniCourses
-                الجانب الرقمي والمصادر والخطط الدراسية. وبذلك أصبح NEWS x UniCourses HTI مساحة
+                الجانب الرقمي والمصادر والخطط الدراسية. وبذلك أصبح NEWS x UniCourses مساحة
                 واحدة تجمع ما يحتاجه الطالب خلال رحلته الجامعية،{" "}
                 <span className="font-bold text-foreground">
                   مع الحفاظ على هوية وتاريخ كل مشروع من المشروعين.
@@ -260,7 +260,7 @@ function AboutPage() {
         <div className="surface-card flex flex-wrap items-center justify-between gap-5 p-8">
           <div className="min-w-0 max-w-xl">
             <h2 className="text-xl font-extrabold text-foreground">
-              عايز تكون جزء من NEWS x UniCourses HTI؟
+              عايز تكون جزء من NEWS x UniCourses؟
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               سجّل حسابك، احفظ جدولك الدراسي، وتابع كل الأخبار والفعاليات في مكان واحد.

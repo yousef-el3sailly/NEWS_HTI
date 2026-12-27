@@ -12,12 +12,12 @@ import { AdhkarCompletion } from "@/components/adhkar/AdhkarCompletion";
 export const Route = createFileRoute("/adhkar")({
   head: () => ({
     meta: [
-      { title: "أذكار الصباح والمساء — NEWS x UniCourses HTI" },
+      { title: "أذكار الصباح والمساء — NEWS x UniCourses" },
       {
         name: "description",
         content: "أذكار الصباح والمساء مع عدّاد تفاعلي وحفظ تلقائي لمتابعة وردك اليومي.",
       },
-      { property: "og:title", content: "أذكار الصباح والمساء — NEWS x UniCourses HTI" },
+      { property: "og:title", content: "أذكار الصباح والمساء — NEWS x UniCourses" },
       {
         property: "og:description",
         content: "أذكار الصباح والمساء مع عدّاد تفاعلي وحفظ تلقائي لمتابعة وردك اليومي.",

@@ -54,10 +54,10 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "لوحة التحكم — NEWS x UniCourses HTI" },
-      { name: "description", content: "إدارة الأخبار والمستخدمين في منصة NEWS x UniCourses HTI." },
-      { property: "og:title", content: "لوحة التحكم — NEWS x UniCourses HTI" },
-      { property: "og:description", content: "إدارة الأخبار والمستخدمين في منصة NEWS x UniCourses HTI." },
+      { title: "لوحة التحكم — NEWS x UniCourses" },
+      { name: "description", content: "إدارة الأخبار والمستخدمين في منصة NEWS x UniCourses." },
+      { property: "og:title", content: "لوحة التحكم — NEWS x UniCourses" },
+      { property: "og:description", content: "إدارة الأخبار والمستخدمين في منصة NEWS x UniCourses." },
     ],
   }),
   component: AdminPage,
@@ -318,7 +318,7 @@ function AdminPage() {
               لوحة التحكم
             </h1>
             <p className="truncate text-sm text-muted-foreground">
-              أهلاً {profile?.full_name || "مشرف NEWS x UniCourses HTI"}
+              أهلاً {profile?.full_name || "مشرف NEWS x UniCourses"}
             </p>
           </div>
         </div>
@@ -604,7 +604,7 @@ function AdminPage() {
               <div className="border-b border-border px-6 py-4">
                 <h2 className="text-lg font-bold text-foreground">المستخدمون</h2>
                 <p className="text-sm text-muted-foreground">
-                  كل الحسابات المسجلة في منصة NEWS x UniCourses HTI.
+                  كل الحسابات المسجلة في منصة NEWS x UniCourses.
                 </p>
               </div>
               {usersQuery.isLoading ? (

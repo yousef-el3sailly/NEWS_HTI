@@ -24,12 +24,12 @@ import { UniCoursesShowcase } from "@/components/unicourses/UniCoursesShowcase";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NEWS x UniCourses HTI — مجتمع طلاب HTI" },
+      { title: "NEWS x UniCourses — مجتمع طلاب HTI" },
       {
         name: "description",
         content: "أخبار وفعاليات HTI، منشئ الجدول الدراسي، ومصادر المواد في منصة واحدة للطلاب.",
       },
-      { property: "og:title", content: "NEWS x UniCourses HTI — مجتمع طلاب HTI" },
+      { property: "og:title", content: "NEWS x UniCourses — مجتمع طلاب HTI" },
       {
         property: "og:description",
         content: "أخبار وفعاليات HTI، منشئ الجدول الدراسي، ومصادر المواد.",
@@ -271,10 +271,10 @@ function Home() {
               <Users className="size-6" />
             </span>
             <h2 className="mt-5 text-2xl font-extrabold text-foreground sm:text-3xl">
-              مجتمع NEWS x UniCourses HTI
+              مجتمع NEWS x UniCourses
             </h2>
             <p className="mt-3 leading-loose text-muted-foreground">
-              NEWS x UniCourses HTI مش مجرد موقع أخبار؛ دي مساحة بيتشارك فيها طلاب HTI الخبرات
+              NEWS x UniCourses مش مجرد موقع أخبار؛ دي مساحة بيتشارك فيها طلاب HTI الخبرات
               والمصادر والتنظيم الدراسي. سجّل حسابك علشان تحفظ جدولك، تحدّث ملفك الشخصي، وتتابع كل
               جديد.
             </p>
@@ -283,7 +283,7 @@ function Home() {
                 to="/auth"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
-                انضم لمجتمع NEWS x UniCourses HTI <ArrowLeft className="size-4" />
+                انضم لمجتمع NEWS x UniCourses <ArrowLeft className="size-4" />
               </Link>
               <Link
                 to="/about"

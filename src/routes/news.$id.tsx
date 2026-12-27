@@ -112,9 +112,9 @@ export const Route = createFileRoute("/news/$id")({
   head: ({ loaderData }) => {
     const news = loaderData?.news;
     const title = news
-      ? cleanMetaText(news.title, "تفاصيل الخبر — NEWS x UniCourses HTI")
-      : "تفاصيل الخبر — NEWS x UniCourses HTI";
-    const fullTitle = news ? `${title} — NEWS x UniCourses HTI` : title;
+      ? cleanMetaText(news.title, "تفاصيل الخبر — NEWS x UniCourses")
+      : "تفاصيل الخبر — NEWS x UniCourses";
+    const fullTitle = news ? `${title} — NEWS x UniCourses` : title;
     const description = news
       ? cleanMetaText(
           news.description,
@@ -128,7 +128,7 @@ export const Route = createFileRoute("/news/$id")({
       meta: [
         { title: fullTitle },
         { name: "description", content: description },
-        { property: "og:site_name", content: "NEWS x UniCourses HTI" },
+        { property: "og:site_name", content: "NEWS x UniCourses" },
         { property: "og:locale", content: "ar_EG" },
         { property: "og:type", content: "article" },
         { property: "og:title", content: title },

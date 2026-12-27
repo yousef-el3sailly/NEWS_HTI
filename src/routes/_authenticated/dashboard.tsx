@@ -41,14 +41,14 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "لوحتي — NEWS x UniCourses HTI" },
+      { title: "لوحتي — NEWS x UniCourses" },
       {
         name: "description",
         content:
-          "جدول اليوم، مهامك، مواعيدك القادمة وموادك في مكان واحد داخل NEWS x UniCourses HTI.",
+          "جدول اليوم، مهامك، مواعيدك القادمة وموادك في مكان واحد داخل NEWS x UniCourses.",
       },
-      { property: "og:title", content: "لوحتي — NEWS x UniCourses HTI" },
-      { property: "og:description", content: "مركز الطالب الشخصي في منصة NEWS x UniCourses HTI." },
+      { property: "og:title", content: "لوحتي — NEWS x UniCourses" },
+      { property: "og:description", content: "مركز الطالب الشخصي في منصة NEWS x UniCourses." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
